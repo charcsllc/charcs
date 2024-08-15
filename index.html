@@ -34,24 +34,26 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-    // Mostrar el pop-up después de que la página haya cargado
-    const popup = document.getElementById('popup');
-    popup.style.display = 'flex';
+        // Mostrar el pop-up después de que la página haya cargado
+        const popup = document.getElementById('popup');
+        popup.style.display = 'flex';
 
-    // Cerrar el pop-up cuando se haga clic en el botón de cerrar
-    const closeBtn = document.getElementById('close-btn');
-    closeBtn.addEventListener('click', function() {
-        popup.style.display = 'none';
-    });
-
-    // Cerrar el pop-up cuando se haga clic fuera del contenido
-    window.addEventListener('click', function(event) {
-        if (event.target === popup) {
+        // Cerrar el pop-up cuando se haga clic en el botón de cerrar
+        const closeBtn = document.getElementById('close-btn');
+        closeBtn.addEventListener('click', function() {
             popup.style.display = 'none';
-        }
+        });
+        /*
+        // Cerrar el pop-up cuando se haga clic fuera del contenido
+        window.addEventListener('click', function(event) {
+                console.log(event.target); 
+                if (event.target === popup) {
+                    console.log("ENTRA");
+                    popup.style.display = 'none';
+                }
+            });
+        */
     });
-});
-
 </script>
 
 <style>
@@ -153,7 +155,7 @@
 <div id="popup" class="popup">
     <div class="popup-content">
         <span id="close-btn" class="close-btn">&times;</span>
-        <p>Contact me: Whatsapp</p>
+        <h1>Contact me</h1>
         <a href="https://wa.me/34681872033" target="_blank">
             <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="whatsapp-icon">
         </a>
