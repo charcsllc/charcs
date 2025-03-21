@@ -1,0 +1,24 @@
+<script>
+window.location.replace("https://wa.me/34681872033");
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+    // Mostrar el pop-up después de que la página haya cargado
+    const popup = document.getElementById('popup');
+    popup.style.display = 'flex';
+
+    // Cerrar el pop-up cuando se haga clic en el botón de cerrar
+    const closeBtn = document.getElementById('close-btn');
+    closeBtn.addEventListener('click', function() {
+        popup.style.display = 'none';
+    });
+
+    // Cerrar el pop-up cuando se haga clic fuera del contenido
+    window.addEventListener('click', function(event) {
+        if (event.target === popup) {
+            popup.style.display = 'none';
+        }
+    });
+});
+
+</script>
