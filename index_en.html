@@ -123,6 +123,81 @@
 
 <!-- header area -->
 <header>
+<!-- Preloader -->
+<div class="preloader">
+    <div class="loader">
+        <div class="loader-outter"></div>
+        <div class="loader-inner"></div>
+        <span>P</span>
+    </div>
+</div>
+
+<style>
+    
+    .popup {
+        display: none; 
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+
+    .popup-content {
+        background-color: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        text-align: center;
+        max-width: 80%;
+        width: 100%;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        position: relative;
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    .whatsapp-icon {
+        width: 20%;
+        max-width: 80px;
+        margin-top: 1rem;
+    }
+
+    /* Estilos para pantallas más grandes (tabletas) */
+    @media (min-width: 600px) {
+        .popup-content {
+            max-width: 70%;
+            padding: 2rem;
+        }
+
+        .whatsapp-icon {
+            width: 15%;
+        }
+    }
+
+    /* Estilos para pantallas de escritorio */
+    @media (min-width: 1024px) {
+        .popup-content {
+            max-width: 40%;
+            padding: 2.5rem;
+        }
+
+        .whatsapp-icon {
+            width: 10%;
+        }
+    }
+</style>
+
+<header>
     <div class="top-header">
         <div class="container d-flex justify-content-between align-items-center">
             <div class="top-header-content d-flex align-items-center">
@@ -143,24 +218,13 @@
                 <ul class="navbar">
                     <li style="--index: 4"><a href="index.html">HOME</a></li>
                     <li style="--index: 5"><a href="about.html">ABOUT</a></li>
-                    <li style="--index: 5"><a href="service.html">SERVICE</a></li>
+                    <li style="--index: 5"><a href="service.html">SERVICES</a></li>
                     <li style="--index: 5"><a href="contact.html">CONTACT</a></li>
                 </ul>
             </nav>
         </div>
     </div>
 </header>
-<!-- header area end -->
-
-<div id="popup" class="popup">
-    <div class="popup-content">
-        <span id="close-btn" class="close-btn">&times;</span>
-        <h1>Contact me</h1>
-        <a href="https://wa.me/34681872033" target="_blank">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="whatsapp-icon">
-        </a>
-    </div>
-</div>
 
 <!--  mobile nav-->
 <div class="navbtn show">
@@ -175,8 +239,8 @@
         <div class="row">
             <div class="col-lg-10 m-auto text-center">
                 <div class="banner-content white-text">
-                    <h1>CODE OF <span>CONQUEST</span> <span class="block">Automate today</span> <span>lead tomorrow</span></h1>
-                    <h3> Empower your business with us.</h3>
+                    <h1><span class="">Innovation & automation.</span></h1>
+                    <h3> Power your business with us.</h3>
                 </div>
                 <div class="banner-btn">
                     <a href="about.html" class="btn modern-btn">INFORMATION</a>
@@ -203,14 +267,14 @@
             <!-- about us content -->
             <div class="col-lg-5">
                 <div class="about-us-content">
-                    <h2>About  <span>US</span></h2>
+                    <h2>About  <span>Us</span></h2>
                     <h4>Our work, our greatest asset.</h4>
-                    <p><p><p>Founded in 2021, CharcS is a software company dedicated to providing innovative and customized solutions for businesses around the world.
-                        <br>Since our inception, we have worked tirelessly to offer high-quality products and services.
+                     <p>Founded in 2020, CharcS is a software company dedicated to providing innovative and tailored solutions for businesses around the world. 
+                        <br>Since our inception, we have worked tirelessly to offer high-quality products and services. 
                      </p>
-                     <p>We have a team of highly skilled and passionate experts in the tech world, who work collaboratively to ensure that each delivered solution is of the highest quality and fits perfectly...
+                     <p>We have a team of highly skilled experts who are passionate about the tech world, working together to ensure that every solution delivered is of the highest quality and perfectly tailored...
                     </p>
-                    <a href="about.html" class="btn modern-btn dark">More about us</a>
+                    <a href="about.html" class="btn modern-btn dark">More about us.</a>
                 </div>
             </div>
             <!-- about us content end -->
@@ -227,9 +291,9 @@
             <div class="col-lg-8 col-xl-6">
                 <!-- section title -->
                 <div class="section-title">
-                    <h2><span>Our  </span>Services</h2>
+                    <h2><span>Our </span>Services</h2>
                     <p>
-                        Always focused on providing effective and customized solutions to meet the needs and goals of our clients.
+                        Always focused on providing effective and tailored solutions to meet the needs and goals of our clients.            
                     </p>
                 </div>
             </div>
@@ -242,7 +306,7 @@
                     <!-- service icon -->
                     <span><i class="fas fa-desktop"></i></span>
                     <!-- service content -->
-                    <h3>Process Automation</h3>
+                    <h3>Process Automation, Software, Websites, Bots, AI</h3>
                     
                 </div>
             </div>
@@ -254,7 +318,7 @@
                     <!-- service icon -->
                     <span><i class="fas fa-pen-nib"></i></span>
                     <!-- service content -->
-                    <h3>APIs</h3>
+                    <h3>Consulting, Migrations, Cost Reduction, Architectures</h3>
 
                 </div>
             </div>
@@ -266,45 +330,12 @@
                     <!-- service icon -->
                     <span><i class="fas fa-mobile-alt"></i></span>
                     <!-- service content -->
-                    <h3>Software Development</h3>
+                    <h3>Big Data, Data Science, Data Analytics, ML, LLM, DL, Social Media Bots</h3>
                    
                 </div>
             </div>
             <!-- single service end -->
             <!-- single service -->
-            <div class="col-md-6 col-lg-4">
-                <div class="single-service">
-                    <a href="#" class="link-overly"><span class="d-none">overly link</span></a>
-                    <!-- service icon -->
-                    <span><i class="far fa-clone"></i></span>
-                    <!-- service content -->
-                    <h3>Data Engineering (AWS, GCP)</h3>
-                    
-                </div>
-            </div>
-            <!-- single service end -->
-            <!-- single service -->
-            <div class="col-md-6 col-lg-4">
-                <div class="single-service">
-                    <a href="#" class="link-overly"><span class="d-none">overly link</span></a>
-                    <!-- service icon -->
-                    <span><i class="fab fa-wordpress-simple"></i></span>
-                    <!-- service content -->
-                    <h3>Consulting</h3>
-                    
-                </div>
-            </div>
-            <!-- CHATS -->
-            <div class="col-md-6 col-lg-4">
-                <div class="single-service">
-                    <a href="#" class="link-overly"><span class="d-none">overly link</span></a>
-                    <!-- service icon -->
-                    <span><i class="fab fa-wordpress-simple"></i></span>
-                    <!-- service content -->
-                    <h3>Bots (WhatsApp, Telegram, Websites)</h3>
-
-                </div>
-            </div>
 </section>
 
 <!-- service section end -->
@@ -333,9 +364,9 @@
                         </div>
                         <!-- features content -->
                         <div class="video-features-content">
-                            <h4>Quality</h4>
+                            <h4>Calidad</h4>
                             <p>
-                                Committed to delivering high-quality software solutions that exceed our clients' expectations, providing an exceptional user experience.
+                                Committed to delivering quality software solutions that exceed our clients' expectations, providing an exceptional user experience and reducing business costs.
                             </p>
                         </div>
                     </div>
@@ -349,9 +380,9 @@
                         </div>
                         <!-- features content -->
                         <div class="video-features-content">
-                            <h4>Innovation</h4>
+                            <h4>Innovación</h4>
                             <p>
-                                We embrace innovation as an integral part of our DNA. Our passion for technology and ways to improve our products and services is our hallmark.
+                                We embrace innovation as an integral part of our DNA. Our passion for technologies and ways to improve our products and services is our hallmark.
                             </p>
                         </div>
                     </div>
@@ -365,9 +396,9 @@
                         </div>
                         <!-- features content -->
                         <div class="video-features-content">
-                            <h4>Excellence in Customer Service</h4>
+                            <h4>Excellence in customer service</h4>
                             <p>
-                                Our primary focus is the customer, as they are the cornerstone of our business. We ensure that we carefully listen to our clients' needs and requirements to provide effective solutions. Our users receive personalized support 24/7 to offer assistance at all times.
+                                Our main focus is the customer, as they are the cornerstone of our business. We make sure to listen carefully to our clients' needs and requirements to provide effective solutions. Our users receive personalized 24/7 support and assistance at all times.
                             </p>
                         </div>
                     </div>
@@ -390,9 +421,9 @@
                 <div class="cta-content text-center">
                     <h2>Ready for the future?</h2>
                     <p>
-                        Success is a matter of choice: it's time to maximize your business's potential.
+                        Success is a matter of choice: it's time to maximize your business potential.
                     </p>
-                    <a href="#" class="cta-btn btn modern-btn">CONTACT US</a>
+                    <a href="#" class="cta-btn btn modern-btn">Contacta con Nosotros</a>
                 </div>
             </div>
         </div>
@@ -435,7 +466,7 @@
                                 
                             </li>
                             <li><i class="fas fas fa-phone"></i>
-                                <p>+34 681 87 20 33</p>
+                                <p>+34 681 872 033</p>
                             </li>
                         </ul>
                     </div>
@@ -446,7 +477,7 @@
             <div class="col-sm-6 col-lg-3">
                 <div class="single-footer-widget">
                     <div class="footer-widget-title">
-                        <h4>SUSCRIBE</h4>
+                        <h4>SUBSCRIBE</h4>
                     </div>
                 
                     <form action="#" class="footer-subscribe-form">
@@ -463,12 +494,8 @@
 
 <!-- footer copyright -->
 <div class="footer-copyright text-center">
-    <p>Copyright &copy; 2021 <span>CharcS</span> All Rights Reserved</p>
+    <p>Copyright &copy; 2020 <span>CharcS</span> All Rights Reserved</p>
 </div>
-<!-- footer copyright end -->
-
-<!-- Code end -->
-
 
 <!-- All js file -->
 <script src="assets/js/vendor/modernizr-3.6.0.min.js"></script>
