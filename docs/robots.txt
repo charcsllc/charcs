@@ -4,25 +4,20 @@
 # Allow all crawlers
 User-agent: *
 Allow: /
-Disallow: /api/
-Disallow: /admin/
-Disallow: /*.json$
-Disallow: /src/
+Disallow: /dashboard
+Disallow: /success
 
 # Specific bot rules
 User-agent: Googlebot
-Crawl-delay: 0
 Allow: /
 
 User-agent: Bingbot
-Crawl-delay: 1
 Allow: /
 
 User-agent: Slurp
-Crawl-delay: 1
 Allow: /
 
-# Block bad bots
+# Block aggressive SEO scrapers
 User-agent: AhrefsBot
 Disallow: /
 
@@ -35,9 +30,5 @@ Disallow: /
 User-agent: MJ12bot
 Disallow: /
 
-# Sitemaps
+# Sitemap
 Sitemap: https://charcs.net/sitemap.xml
-Sitemap: https://charcs.net/sitemap-images.xml
-
-# Host
-Host: https://charcs.net 

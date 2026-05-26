@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/img/favicon.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon.png">
+    <link rel="icon" type="image/png" href="./img/charcs.png" />
+    <link rel="apple-touch-icon" href="./img/charcs.png">
     
     <!-- PWA -->
     <link rel="manifest" href="./manifest.json">
@@ -22,26 +22,35 @@
     <meta name="title" content="CharcS - Automatización Inteligente y Desarrollo de Software | Soluciones IA">
     <meta name="description" content="Expertos en automatización de procesos empresariales, desarrollo de chatbots con IA, transformación digital y consultoría tecnológica. Impulsamos tu negocio con soluciones innovadoras.">
     <meta name="keywords" content="automatización de procesos, chatbots inteligentes, inteligencia artificial, machine learning, desarrollo de software, transformación digital, consultoría tecnológica, RPA, big data, cloud computing, desarrollo web, apps móviles, CharcS">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
     <meta name="author" content="CharcS - Soluciones Tecnológicas">
-    <meta name="language" content="Spanish">
-    <meta name="revisit-after" content="7 days">
-    
+    <meta name="publisher" content="CharcS">
+    <meta name="theme-color" content="#0a0a0d">
+    <meta name="format-detection" content="telephone=no">
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://charcs.net/">
     <meta property="og:title" content="CharcS - Automatización Inteligente y Desarrollo de Software">
     <meta property="og:description" content="Transformamos tu negocio con automatización inteligente, chatbots con IA y soluciones de software personalizadas. Consulta gratuita disponible.">
     <meta property="og:image" content="https://charcs.net/img/charcs.png">
+    <meta property="og:image:secure_url" content="https://charcs.net/img/charcs.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="358">
+    <meta property="og:image:height" content="178">
+    <meta property="og:image:alt" content="CharcS - Automatización Inteligente y Desarrollo de Software">
     <meta property="og:locale" content="es_ES">
+    <meta property="og:locale:alternate" content="en_US">
     <meta property="og:site_name" content="CharcS">
-    
+
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://charcs.net/">
-    <meta property="twitter:title" content="CharcS - Automatización Inteligente y Desarrollo de Software">
-    <meta property="twitter:description" content="Transformamos tu negocio con automatización inteligente, chatbots con IA y soluciones de software personalizadas.">
-    <meta property="twitter:image" content="https://charcs.net/img/charcs.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://charcs.net/">
+    <meta name="twitter:title" content="CharcS - Automatización Inteligente y Desarrollo de Software">
+    <meta name="twitter:description" content="Transformamos tu negocio con automatización inteligente, chatbots con IA y soluciones de software personalizadas.">
+    <meta name="twitter:image" content="https://charcs.net/img/charcs.png">
+    <meta name="twitter:image:alt" content="CharcS - Automatización Inteligente y Desarrollo de Software">
     
     <!-- Additional SEO Meta Tags -->
     <meta name="geo.region" content="US-WY">
@@ -49,12 +58,10 @@
     <meta name="geo.position" content="42.866632;-106.313081">
     <meta name="ICBM" content="42.866632, -106.313081">
     
-    <!-- Canonical URL -->
+    <!-- Canonical URL (se actualiza por ruta desde el componente SEO) -->
     <link rel="canonical" href="https://charcs.net/">
-    
-    <!-- Alternate Languages -->
-    <link rel="alternate" hreflang="es" href="https://charcs.net/">
-    <link rel="alternate" hreflang="en" href="https://charcs.net/en/">
+
+    <!-- Alternate Languages (x-default; el idioma se conmuta en la misma URL) -->
     <link rel="alternate" hreflang="x-default" href="https://charcs.net/">
     
     <!-- CSS Files -->
@@ -69,12 +76,31 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": "https://charcs.net/#organization",
       "name": "CharcS",
       "alternateName": "CharcS - Automatizaciones & Chatbots",
       "url": "https://charcs.net",
-      "logo": "https://charcs.net/img/charcs.png",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://charcs.net/img/charcs.png",
+        "width": 358,
+        "height": 178
+      },
+      "image": "https://charcs.net/img/charcs.png",
       "description": "Empresa líder en automatización de procesos, desarrollo de chatbots inteligentes y transformación digital para empresas.",
+      "foundingDate": "2020",
+      "email": "hola@charcs.net",
+      "priceRange": "$$",
+      "knowsAbout": [
+        "Automatización de procesos (RPA)",
+        "Inteligencia Artificial",
+        "Machine Learning",
+        "Chatbots conversacionales",
+        "Transformación digital",
+        "Arquitectura Cloud",
+        "Big Data y Analytics"
+      ],
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "312 W 2nd St. Unit #A2032",
@@ -86,9 +112,14 @@
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+34-681-872-033",
+        "email": "hola@charcs.net",
         "contactType": "sales",
         "areaServed": "Global",
         "availableLanguage": ["Spanish", "English"]
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Global"
       },
       "sameAs": [
         "https://www.linkedin.com/company/charcs-llc",
@@ -182,7 +213,7 @@
       }
     }
     </script>
-    <script type="module" crossorigin src="./assets/index-CoA-NWmQ.js"></script>
+    <script type="module" crossorigin src="./assets/index-BxNzU2FC.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-LjgIiSM1.js">
     <link rel="modulepreload" crossorigin href="./assets/router-W9olXI9K.js">
     <link rel="stylesheet" crossorigin href="./assets/index-F0-eYDRE.css">
