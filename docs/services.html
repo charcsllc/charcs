@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Si esta visita abre con la intro (una vez por sesión), la página ya pintada
+         espera oculta hasta que aparece el loader, para que no se vea un instante antes.
+         Sin JavaScript no se ejecuta y la página se ve entera. -->
+    <script>
+      (function () {
+        try {
+          var d = document.documentElement;
+          if (new URLSearchParams(location.search).get('intro') === '0') return;
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (sessionStorage.getItem('charcs-intro-seen') === '1') return;
+          d.classList.add('intro-pending');
+          setTimeout(function () { d.classList.remove('intro-pending'); }, 6000);
+        } catch (e) { /* sin almacenamiento: sin intro */ }
+      })();
+    </script>
+    <style>html.intro-pending { background: #0a0a0d; } html.intro-pending body { visibility: hidden; }</style>
+
+    <!-- Iconos: cuadrados, como los piden Google (múltiplos de 48 px) y los móviles -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="/img/icons/favicon-96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="application-name" content="CharcS">
+    <meta name="apple-mobile-web-app-title" content="CharcS">
+    <meta name="theme-color" content="#0a0f1a">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="author" content="CharcS">
+
+    <!-- seo:start -->
+    <title>Servicios: RPA, IA, cloud y datos | CharcS</title>
+    <meta name="description" content="Automatización RPA, chatbots y agentes de IA, consultoría digital, cloud, big data, webs, apps y ciberseguridad.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://charcs.net/services">
+    <link rel="alternate" hreflang="es" href="https://charcs.net/services">
+    <link rel="alternate" hreflang="x-default" href="https://charcs.net/services">
+    <meta property="og:site_name" content="CharcS">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://charcs.net/services">
+    <meta property="og:title" content="Servicios: RPA, IA, cloud y datos | CharcS">
+    <meta property="og:description" content="Automatización RPA, chatbots y agentes de IA, consultoría digital, cloud, big data, webs, apps y ciberseguridad.">
+    <meta property="og:image" content="https://charcs.net/img/og-charcs.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Servicios: RPA, IA, cloud y datos | CharcS">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://charcs.net/services">
+    <meta name="twitter:title" content="Servicios: RPA, IA, cloud y datos | CharcS">
+    <meta name="twitter:description" content="Automatización RPA, chatbots y agentes de IA, consultoría digital, cloud, big data, webs, apps y ciberseguridad.">
+    <meta name="twitter:image" content="https://charcs.net/img/og-charcs.jpg">
+    <meta name="twitter:image:alt" content="Servicios: RPA, IA, cloud y datos | CharcS">
+    <script id="seo-jsonld" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://charcs.net/services#webpage","url":"https://charcs.net/services","name":"Servicios: RPA, IA, cloud y datos | CharcS","description":"Automatización RPA, chatbots y agentes de IA, consultoría digital, cloud, big data, webs, apps y ciberseguridad.","inLanguage":"es-ES","isPartOf":{"@id":"https://charcs.net/#website"},"about":{"@id":"https://charcs.net/#organization"},"primaryImageOfPage":"https://charcs.net/img/og-charcs.jpg","breadcrumb":{"@id":"https://charcs.net/services#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://charcs.net/services#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://charcs.net/"},{"@type":"ListItem","position":2,"name":"Servicios","item":"https://charcs.net/services"}]},{"@type":"Service","@id":"https://charcs.net/services#automatizacion","url":"https://charcs.net/services#automatizacion","name":"Automatización RPA e inteligencia artificial","serviceType":"Automatización RPA e inteligencia artificial","description":"Robots de software que ejecutan las tareas repetitivas sin errores y liberan a tu equipo para el trabajo que necesita criterio.","provider":{"@id":"https://charcs.net/#organization"}},{"@type":"Service","@id":"https://charcs.net/services#chatbots","url":"https://charcs.net/services#chatbots","name":"Chatbots con IA","serviceType":"Chatbots con IA","description":"Asistentes para tu web, WhatsApp y Telegram que responden al momento, entienden el contexto y saben cuándo pasar la conversación a una persona.","provider":{"@id":"https://charcs.net/#organization"}},{"@type":"Service","@id":"https://charcs.net/services#agentes","url":"https://charcs.net/services#agentes","name":"Agentes de IA","serviceType":"Agentes de IA","description":"Usamos e integramos agentes de IA que trabajan de forma autónoma: reciben un objetivo, deciden los pasos y los llevan a cabo con tus herramientas y tus datos.","provider":{"@id":"https://charcs.net/#organization"}},{"@type":"Service","@id":"https://charcs.net/services#consultoria","url":"https://charcs.net/services#consultoria","name":"Consultoría digital y arquitectura cloud","serviceType":"Consultoría digital y arquitectura cloud","description":"Diseñamos la hoja de ruta de tu transformación digital y llevamos tu infraestructura a la nube con seguridad.","provider":{"@id":"https://charcs.net/#organization"}},{"@type":"Service","@id":"https://charcs.net/services#bigdata","url":"https://charcs.net/services#bigdata","name":"Big data, analytics y machine learning","serviceType":"Big data, analytics y machine learning","description":"Convertimos tus datos en decisiones: paneles, informes automáticos y modelos que anticipan lo que viene.","provider":{"@id":"https://charcs.net/#organization"}},{"@type":"Service","@id":"https://charcs.net/services#web","url":"https://charcs.net/services#web","name":"Webs y ecommerce","serviceType":"Webs y ecommerce","description":"Webs sencillas o tiendas online a precios ajustados, con un diseño actual y fáciles de gestionar.","provider":{"@id":"https://charcs.net/#organization"}},{"@type":"Service","@id":"https://charcs.net/services#apps","url":"https://charcs.net/services#apps","name":"Desarrollo de apps","serviceType":"Desarrollo de apps","description":"Aplicaciones móviles nativas y multiplataforma para iOS y Android.","provider":{"@id":"https://charcs.net/#organization"}},{"@type":"Service","@id":"https://charcs.net/services#cloud","url":"https://charcs.net/services#cloud","name":"Cloud computing","serviceType":"Cloud computing","description":"Migración y gestión de infraestructura en la nube: AWS, Azure y GCP.","provider":{"@id":"https://charcs.net/#organization"}},{"@type":"Service","@id":"https://charcs.net/services#ciberseguridad","url":"https://charcs.net/services#ciberseguridad","name":"Ciberseguridad","serviceType":"Ciberseguridad","description":"Protección integral de los sistemas y los datos de tu empresa.","provider":{"@id":"https://charcs.net/#organization"}}]}</script>
+    <!-- seo:end -->
+
+    <!-- Iconos (Font Awesome). El resto de estilos se importa desde src/main.jsx -->
+
+    <!-- Tipografía: Archivo (eje de anchura 62–125 para la voz condensada) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+
+    <!-- Datos estructurados comunes a todo el sitio: la empresa y el sitio web.
+         Cada página añade los suyos (#seo-jsonld) desde el componente SEO. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://charcs.net/#organization",
+          "name": "CharcS",
+          "url": "https://charcs.net/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://charcs.net/img/icons/icon-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "image": "https://charcs.net/img/og-charcs.jpg",
+          "description": "Consultora tecnológica que automatiza procesos con RPA, chatbots con IA y software a medida desde 2020.",
+          "foundingDate": "2020",
+          "email": "info@charcs.net",
+          "telephone": "+34635934596",
+          "knowsAbout": [
+            "Automatización de procesos (RPA)",
+            "Inteligencia artificial",
+            "Machine learning",
+            "Chatbots conversacionales",
+            "Agentes de IA",
+            "Transformación digital",
+            "Arquitectura cloud",
+            "Big data y analítica",
+            "Desarrollo web y ecommerce"
+          ],
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "312 W 2nd St. Unit #A2032",
+            "addressLocality": "Casper",
+            "addressRegion": "WY",
+            "postalCode": "82601",
+            "addressCountry": "US"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+34-635-93-45-96",
+            "email": "info@charcs.net",
+            "contactType": "sales",
+            "availableLanguage": ["Spanish", "English"]
+          },
+          "sameAs": [
+            "https://www.linkedin.com/company/charcs-llc",
+            "https://www.facebook.com/charcs"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://charcs.net/#website",
+          "url": "https://charcs.net/",
+          "name": "CharcS",
+          "inLanguage": "es-ES",
+          "publisher": { "@id": "https://charcs.net/#organization" }
+        }
+      ]
+    }
+    </script>
+    <script type="module" crossorigin src="/assets/index-BUwyzVRx.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-LjgIiSM1.js">
+    <link rel="modulepreload" crossorigin href="/assets/router-GsRFZh5a.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Bsz0jGQb.css">
+  </head>
+  <body>
+    <div id="root"><div class="app"><a class="skip-link" href="#main">Saltar al contenido</a><header class="site-header on-dark"><div class="site-header-bar wrap"><a class="site-logo" aria-label="CharcS, ir al inicio" href="/"><img alt="" width="180" height="46" src="/img/opt/charcs-wordmark-white.png"></a><nav class="site-nav" aria-label="Principal"><ul><li><a class="site-nav-link" href="/about">Nosotros</a></li><li><a aria-current="page" class="site-nav-link is-active" href="/services">Servicios</a></li><li><a class="site-nav-link" href="/formation">Formación</a></li><li><a class="site-nav-link" href="/contact">Contacto</a></li></ul></nav><div class="site-actions"><div class="lang-toggle hide-mobile" role="group" aria-label="Idioma"><button type="button" class="lang-toggle-btn" aria-pressed="true" lang="es">ES</button><button type="button" class="lang-toggle-btn" aria-pressed="false" lang="en">EN</button></div><button type="button" class="site-text-btn hide-mobile">Acceder</button><a class="btn btn--small site-cta" href="/contact">Consulta gratuita</a><button type="button" class="site-menu-toggle" aria-expanded="false" aria-controls="site-menu"><span>Menú</span><span class="site-menu-icon" aria-hidden="true"><i></i><i></i></span></button></div></div><div id="site-menu" class="site-menu" hidden=""><div class="site-menu-inner wrap"><nav aria-label="Principal móvil"><ul class="site-menu-links"><li><a class="site-menu-link" href="/">Inicio</a></li><li><a class="site-menu-link" href="/about">Nosotros</a></li><li><a aria-current="page" class="site-menu-link active" href="/services">Servicios</a></li><li><a class="site-menu-link" href="/formation">Formación</a></li><li><a class="site-menu-link" href="/contact">Contacto</a></li></ul></nav><div class="site-menu-foot"><a class="btn btn--block" href="/contact">Pide tu consulta gratuita</a><div class="site-menu-quick"><p class="site-menu-label">Contacto directo</p><a href="https://wa.me/34635934596" target="_blank" rel="noopener noreferrer" class="link">WhatsApp</a><a href="tel:+34635934596" class="link">+34 635 93 45 96</a></div><div class="site-menu-row"><div class="lang-toggle " role="group" aria-label="Idioma"><button type="button" class="lang-toggle-btn" aria-pressed="true" lang="es">ES</button><button type="button" class="lang-toggle-btn" aria-pressed="false" lang="en">EN</button></div><button type="button" class="site-text-btn">Acceder</button></div></div></div></div></header><main id="main" class="main-content" tabindex="-1"><section class="page-head field-dark on-dark" aria-labelledby="page-title"><canvas class="particle-field page-head-particles" aria-hidden="true" width="1425" height="1077"></canvas><div class="page-head-inner wrap"><h1 id="page-title" class="page-head-title t-display" data-reveal="true">Servicios</h1><div class="page-head-copy" data-reveal="true" style="--i: 1;"><p class="page-head-lead">Automatización, inteligencia artificial, software a medida, cloud y datos, pensados para el trabajo real de tu empresa.</p></div></div><div class="page-head-picture wrap" data-shutter="true"><video src="/videos/automatic.mp4" poster="/img/opt/imagen2-1600.webp" loop="" playsinline="" autoplay="" preload="metadata" aria-label="Vídeo: un proceso automatizado en marcha" role="img"></video></div></section><section class="catalog field-paper section" aria-labelledby="catalog-title"><div class="wrap"><h2 id="catalog-title" class="t-head catalog-title" data-reveal="true">Todo lo que hacemos</h2><ul class="catalog-list"><li id="automatizacion" class="catalog-row has-photo"><h3 class="catalog-name" data-reveal="true">Automatización RPA e inteligencia artificial</h3><div class="catalog-body" data-reveal="true" style="--i: 1;"><p>Robots de software que ejecutan las tareas repetitivas sin errores y liberan a tu equipo para el trabajo que necesita criterio.</p><a class="link-arrow" href="/contact?tema=automatizacion"><span>Consultar</span> <span class="arrow" aria-hidden="true">→</span></a></div><div class="catalog-photo" data-reveal="true" style="--i: 2;"><picture><source type="image/webp" srcset="/img/opt/lider-600.webp 600w, /img/opt/lider-1152.webp 1152w" sizes="(max-width: 900px) 90vw, 280px"><img alt="" width="1152" height="896" loading="lazy" decoding="async" src="/img/opt/lider-1152.jpg"></picture></div></li><li id="chatbots" class="catalog-row has-photo"><h3 class="catalog-name" data-reveal="true">Chatbots con IA</h3><div class="catalog-body" data-reveal="true" style="--i: 1;"><p>Asistentes para tu web, WhatsApp y Telegram que responden al momento, entienden el contexto y saben cuándo pasar la conversación a una persona.</p><a class="link-arrow" href="/contact?tema=chatbots"><span>Consultar</span> <span class="arrow" aria-hidden="true">→</span></a></div><div class="catalog-photo" data-reveal="true" style="--i: 2;"><picture><source type="image/webp" srcset="/img/opt/vmision-600.webp 600w, /img/opt/vmision-1152.webp 1152w" sizes="(max-width: 900px) 90vw, 280px"><img alt="" width="1152" height="896" loading="lazy" decoding="async" src="/img/opt/vmision-1152.jpg"></picture></div></li><li id="agentes" class="catalog-row has-photo"><h3 class="catalog-name" data-reveal="true">Agentes de IA</h3><div class="catalog-body" data-reveal="true" style="--i: 1;"><p>Usamos e integramos agentes de IA que trabajan de forma autónoma: reciben un objetivo, deciden los pasos y los llevan a cabo con tus herramientas y tus datos.</p><a class="link-arrow" href="/contact?tema=agentes"><span>Consultar</span> <span class="arrow" aria-hidden="true">→</span></a></div><div class="catalog-photo" data-reveal="true" style="--i: 2;"><picture><source type="image/webp" srcset="/img/opt/agentes-ia-800.webp 800w, /img/opt/agentes-ia-1600.webp 1600w, /img/opt/agentes-ia-2400.webp 2400w" sizes="(max-width: 900px) 90vw, 280px"><img alt="" width="3840" height="2560" loading="lazy" decoding="async" src="/img/opt/agentes-ia-1600.jpg"></picture></div></li><li id="consultoria" class="catalog-row has-photo"><h3 class="catalog-name" data-reveal="true">Consultoría digital y arquitectura cloud</h3><div class="catalog-body" data-reveal="true" style="--i: 1;"><p>Diseñamos la hoja de ruta de tu transformación digital y llevamos tu infraestructura a la nube con seguridad.</p><a class="link-arrow" href="/contact?tema=consultoria"><span>Consultar</span> <span class="arrow" aria-hidden="true">→</span></a></div><div class="catalog-photo" data-reveal="true" style="--i: 2;"><picture><source type="image/webp" srcset="/img/opt/cloud-datacenter-800.webp 800w, /img/opt/cloud-datacenter-1600.webp 1600w, /img/opt/cloud-datacenter-2400.webp 2400w" sizes="(max-width: 900px) 90vw, 280px"><img alt="" width="3840" height="3087" loading="lazy" decoding="async" src="/img/opt/cloud-datacenter-1600.jpg"></picture></div></li><li id="bigdata" class="catalog-row has-photo"><h3 class="catalog-name" data-reveal="true">Big data, analytics y machine learning</h3><div class="catalog-body" data-reveal="true" style="--i: 1;"><p>Convertimos tus datos en decisiones: paneles, informes automáticos y modelos que anticipan lo que viene.</p><a class="link-arrow" href="/contact?tema=bigdata"><span>Consultar</span> <span class="arrow" aria-hidden="true">→</span></a></div><div class="catalog-photo" data-reveal="true" style="--i: 2;"><picture><source type="image/webp" srcset="/img/opt/bigdata-dashboard-800.webp 800w, /img/opt/bigdata-dashboard-1600.webp 1600w, /img/opt/bigdata-dashboard-2400.webp 2400w" sizes="(max-width: 900px) 90vw, 280px"><img alt="" width="2426" height="1728" loading="lazy" decoding="async" src="/img/opt/bigdata-dashboard-1600.jpg"></picture></div></li><li id="web" class="catalog-row has-photo"><h3 class="catalog-name" data-reveal="true">Webs y ecommerce</h3><div class="catalog-body" data-reveal="true" style="--i: 1;"><p>Webs sencillas o tiendas online a precios ajustados, con un diseño actual y fáciles de gestionar.</p><a class="link-arrow" href="/contact?tema=web"><span>Consultar</span> <span class="arrow" aria-hidden="true">→</span></a></div><div class="catalog-photo" data-reveal="true" style="--i: 2;"><picture><source type="image/webp" srcset="/img/opt/web-tienda-online-800.webp 800w, /img/opt/web-tienda-online-1600.webp 1600w, /img/opt/web-tienda-online-2400.webp 2400w" sizes="(max-width: 900px) 90vw, 280px"><img alt="" width="3500" height="1969" loading="lazy" decoding="async" src="/img/opt/web-tienda-online-1600.jpg"></picture></div></li><li id="apps" class="catalog-row"><h3 class="catalog-name" data-reveal="true">Desarrollo de apps</h3><div class="catalog-body" data-reveal="true" style="--i: 1;"><p>Aplicaciones móviles nativas y multiplataforma para iOS y Android.</p><a class="link-arrow" href="/contact?tema=apps"><span>Consultar</span> <span class="arrow" aria-hidden="true">→</span></a></div></li><li id="cloud" class="catalog-row"><h3 class="catalog-name" data-reveal="true">Cloud computing</h3><div class="catalog-body" data-reveal="true" style="--i: 1;"><p>Migración y gestión de infraestructura en la nube: AWS, Azure y GCP.</p><a class="link-arrow" href="/contact?tema=cloud"><span>Consultar</span> <span class="arrow" aria-hidden="true">→</span></a></div></li><li id="ciberseguridad" class="catalog-row"><h3 class="catalog-name" data-reveal="true">Ciberseguridad</h3><div class="catalog-body" data-reveal="true" style="--i: 1;"><p>Protección integral de los sistemas y los datos de tu empresa.</p><a class="link-arrow" href="/contact?tema=ciberseguridad"><span>Consultar</span> <span class="arrow" aria-hidden="true">→</span></a></div></li></ul></div></section><section class="process field-dark on-dark section" aria-labelledby="process-title"><div class="wrap"><h2 id="process-title" class="t-head" data-reveal="true">Cómo trabajamos</h2><ol class="process-list"><li class="process-item" data-reveal="true" style="--i: 0;"><h3 class="process-verb">Analizamos</h3><p>Estudiamos cómo trabaja tu equipo y qué tareas se repiten, y fijamos objetivos que se puedan medir.</p></li><li class="process-item" data-reveal="true" style="--i: 1;"><h3 class="process-verb">Diseñamos</h3><p>Te proponemos la solución que encaja con tus sistemas, con alcance, plazos y coste claros.</p></li><li class="process-item" data-reveal="true" style="--i: 2;"><h3 class="process-verb">Desarrollamos</h3><p>Construimos y probamos con buenas prácticas, en entregas cortas que puedes ver funcionando.</p></li><li class="process-item" data-reveal="true" style="--i: 3;"><h3 class="process-verb">Acompañamos</h3><p>Formamos a tu equipo, mantenemos la solución y la mejoramos con el uso.</p></li></ol></div></section></main><footer class="site-footer field-deep on-dark" itemscope="" itemtype="https://schema.org/WPFooter"><section class="footer-ask" aria-labelledby="footer-ask-title"><div class="wrap footer-ask-inner"><h2 id="footer-ask-title" class="footer-ask-title t-display"><span class="footer-ask-line" data-reveal="true">¿Hablamos de</span><span class="footer-ask-line footer-ask-line--end" data-reveal="true" style="--i: 1;">tu proyecto?</span></h2><div class="footer-ask-choice" data-reveal="true" style="--i: 2;"><div class="footer-ask-buttons"><a class="btn" href="https://wa.me/34635934596" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> Escríbenos por WhatsApp</a><span class="footer-ask-or">o</span><a class="btn btn--light" href="/contact">Pide tu consulta por email</a></div><p class="footer-ask-after">Te respondemos de lunes a viernes, de 9:00 a 18:00.</p></div></div></section><div class="footer-body wrap"><div class="footer-cols"><div class="footer-col"><h2 class="footer-col-title">Contacto</h2><ul class="footer-list" itemscope="" itemtype="https://schema.org/Organization"><li><a class="footer-link" href="https://wa.me/34635934596" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a class="footer-link" href="tel:+34635934596" itemprop="telephone">+34 635 93 45 96</a></li><li><a class="footer-link" href="mailto:info@charcs.net" itemprop="email">info@charcs.net</a></li><li class="footer-note">Lunes a viernes, 9:00–18:00</li><li class="footer-note" itemprop="address">Oficinas en USA · Atención global</li></ul></div><div class="footer-col"><h2 class="footer-col-title">Sitio</h2><ul class="footer-list"><li><a class="footer-link" href="/about">Nosotros</a></li><li><a class="footer-link" href="/services">Servicios</a></li><li><a class="footer-link" href="/formation">Formación</a></li><li><a class="footer-link" href="/contact">Contacto</a></li></ul></div><div class="footer-col"><h2 class="footer-col-title">Síguenos</h2><ul class="footer-list"><li><a class="footer-link" href="https://www.linkedin.com/company/charcs-llc" target="_blank" rel="noopener noreferrer">LinkedIn</a></li></ul></div></div><div class="footer-legal"><p>© 2026 CharcS LLC</p><div class="footer-legal-links"><a class="footer-link" href="/privacy">Privacidad</a><button type="button" class="footer-link footer-link-btn">Preferencias de cookies</button></div></div></div><div class="footer-name" aria-hidden="true"><svg viewBox="0 0 1000 250" preserveAspectRatio="xMidYMin meet" focusable="false"><text x="0" y="243" font-size="340" textLength="1000" lengthAdjust="spacingAndGlyphs">CharcS</text></svg></div></footer><button type="button" class="bot-toggle" aria-expanded="false" aria-controls="charcsbot-window" aria-label="Abrir el chat con CharcsBot"><i class="fas fa-robot" aria-hidden="true"></i><span class="bot-toggle-label" aria-hidden="true">CharcsBot</span></button></div></div>
+    
+    <!-- Google Analytics (reemplazar con tu ID) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      
+      // Configuración inicial con consentimiento denegado por defecto
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'wait_for_update': 2000
+      });
+      
+      // Verificar consentimiento previo
+      const consent = localStorage.getItem('userConsent');
+      if (consent === 'all') {
+        gtag('consent', 'update', {
+          'analytics_storage': 'granted',
+          'ad_storage': 'granted'
+        });
+      } else if (consent === 'custom') {
+        let prefs = {};
+        try { prefs = JSON.parse(localStorage.getItem('consentPrefs') || '{}'); } catch (e) { prefs = {}; }
+        gtag('consent', 'update', {
+          'analytics_storage': prefs.analytics ? 'granted' : 'denied',
+          'ad_storage': prefs.marketing ? 'granted' : 'denied'
+        });
+      }
+      
+      gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+  </body>
+</html>

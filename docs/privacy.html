@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Si esta visita abre con la intro (una vez por sesión), la página ya pintada
+         espera oculta hasta que aparece el loader, para que no se vea un instante antes.
+         Sin JavaScript no se ejecuta y la página se ve entera. -->
+    <script>
+      (function () {
+        try {
+          var d = document.documentElement;
+          if (new URLSearchParams(location.search).get('intro') === '0') return;
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (sessionStorage.getItem('charcs-intro-seen') === '1') return;
+          d.classList.add('intro-pending');
+          setTimeout(function () { d.classList.remove('intro-pending'); }, 6000);
+        } catch (e) { /* sin almacenamiento: sin intro */ }
+      })();
+    </script>
+    <style>html.intro-pending { background: #0a0a0d; } html.intro-pending body { visibility: hidden; }</style>
+
+    <!-- Iconos: cuadrados, como los piden Google (múltiplos de 48 px) y los móviles -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="/img/icons/favicon-96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="application-name" content="CharcS">
+    <meta name="apple-mobile-web-app-title" content="CharcS">
+    <meta name="theme-color" content="#0a0f1a">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="author" content="CharcS">
+
+    <!-- seo:start -->
+    <title>Política de privacidad | CharcS</title>
+    <meta name="description" content="Política de privacidad y protección de datos de CharcS. Cómo tratamos tu información personal.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://charcs.net/privacy">
+    <link rel="alternate" hreflang="es" href="https://charcs.net/privacy">
+    <link rel="alternate" hreflang="x-default" href="https://charcs.net/privacy">
+    <meta property="og:site_name" content="CharcS">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://charcs.net/privacy">
+    <meta property="og:title" content="Política de privacidad | CharcS">
+    <meta property="og:description" content="Política de privacidad y protección de datos de CharcS. Cómo tratamos tu información personal.">
+    <meta property="og:image" content="https://charcs.net/img/og-charcs.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Política de privacidad | CharcS">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://charcs.net/privacy">
+    <meta name="twitter:title" content="Política de privacidad | CharcS">
+    <meta name="twitter:description" content="Política de privacidad y protección de datos de CharcS. Cómo tratamos tu información personal.">
+    <meta name="twitter:image" content="https://charcs.net/img/og-charcs.jpg">
+    <meta name="twitter:image:alt" content="Política de privacidad | CharcS">
+    <script id="seo-jsonld" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://charcs.net/privacy#webpage","url":"https://charcs.net/privacy","name":"Política de privacidad | CharcS","description":"Política de privacidad y protección de datos de CharcS. Cómo tratamos tu información personal.","inLanguage":"es-ES","isPartOf":{"@id":"https://charcs.net/#website"},"about":{"@id":"https://charcs.net/#organization"},"primaryImageOfPage":"https://charcs.net/img/og-charcs.jpg","breadcrumb":{"@id":"https://charcs.net/privacy#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://charcs.net/privacy#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://charcs.net/"},{"@type":"ListItem","position":2,"name":"Privacidad","item":"https://charcs.net/privacy"}]}]}</script>
+    <!-- seo:end -->
+
+    <!-- Iconos (Font Awesome). El resto de estilos se importa desde src/main.jsx -->
+
+    <!-- Tipografía: Archivo (eje de anchura 62–125 para la voz condensada) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+
+    <!-- Datos estructurados comunes a todo el sitio: la empresa y el sitio web.
+         Cada página añade los suyos (#seo-jsonld) desde el componente SEO. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://charcs.net/#organization",
+          "name": "CharcS",
+          "url": "https://charcs.net/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://charcs.net/img/icons/icon-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "image": "https://charcs.net/img/og-charcs.jpg",
+          "description": "Consultora tecnológica que automatiza procesos con RPA, chatbots con IA y software a medida desde 2020.",
+          "foundingDate": "2020",
+          "email": "info@charcs.net",
+          "telephone": "+34635934596",
+          "knowsAbout": [
+            "Automatización de procesos (RPA)",
+            "Inteligencia artificial",
+            "Machine learning",
+            "Chatbots conversacionales",
+            "Agentes de IA",
+            "Transformación digital",
+            "Arquitectura cloud",
+            "Big data y analítica",
+            "Desarrollo web y ecommerce"
+          ],
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "312 W 2nd St. Unit #A2032",
+            "addressLocality": "Casper",
+            "addressRegion": "WY",
+            "postalCode": "82601",
+            "addressCountry": "US"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+34-635-93-45-96",
+            "email": "info@charcs.net",
+            "contactType": "sales",
+            "availableLanguage": ["Spanish", "English"]
+          },
+          "sameAs": [
+            "https://www.linkedin.com/company/charcs-llc",
+            "https://www.facebook.com/charcs"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://charcs.net/#website",
+          "url": "https://charcs.net/",
+          "name": "CharcS",
+          "inLanguage": "es-ES",
+          "publisher": { "@id": "https://charcs.net/#organization" }
+        }
+      ]
+    }
+    </script>
+    <script type="module" crossorigin src="/assets/index-BUwyzVRx.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-LjgIiSM1.js">
+    <link rel="modulepreload" crossorigin href="/assets/router-GsRFZh5a.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Bsz0jGQb.css">
+  </head>
+  <body>
+    <div id="root"><div class="app"><a class="skip-link" href="#main">Saltar al contenido</a><header class="site-header on-dark"><div class="site-header-bar wrap"><a class="site-logo" aria-label="CharcS, ir al inicio" href="/"><img alt="" width="180" height="46" src="/img/opt/charcs-wordmark-white.png"></a><nav class="site-nav" aria-label="Principal"><ul><li><a class="site-nav-link" href="/about">Nosotros</a></li><li><a class="site-nav-link" href="/services">Servicios</a></li><li><a class="site-nav-link" href="/formation">Formación</a></li><li><a class="site-nav-link" href="/contact">Contacto</a></li></ul></nav><div class="site-actions"><div class="lang-toggle hide-mobile" role="group" aria-label="Idioma"><button type="button" class="lang-toggle-btn" aria-pressed="true" lang="es">ES</button><button type="button" class="lang-toggle-btn" aria-pressed="false" lang="en">EN</button></div><button type="button" class="site-text-btn hide-mobile">Acceder</button><a class="btn btn--small site-cta" href="/contact">Consulta gratuita</a><button type="button" class="site-menu-toggle" aria-expanded="false" aria-controls="site-menu"><span>Menú</span><span class="site-menu-icon" aria-hidden="true"><i></i><i></i></span></button></div></div><div id="site-menu" class="site-menu" hidden=""><div class="site-menu-inner wrap"><nav aria-label="Principal móvil"><ul class="site-menu-links"><li><a class="site-menu-link" href="/">Inicio</a></li><li><a class="site-menu-link" href="/about">Nosotros</a></li><li><a class="site-menu-link" href="/services">Servicios</a></li><li><a class="site-menu-link" href="/formation">Formación</a></li><li><a class="site-menu-link" href="/contact">Contacto</a></li></ul></nav><div class="site-menu-foot"><a class="btn btn--block" href="/contact">Pide tu consulta gratuita</a><div class="site-menu-quick"><p class="site-menu-label">Contacto directo</p><a href="https://wa.me/34635934596" target="_blank" rel="noopener noreferrer" class="link">WhatsApp</a><a href="tel:+34635934596" class="link">+34 635 93 45 96</a></div><div class="site-menu-row"><div class="lang-toggle " role="group" aria-label="Idioma"><button type="button" class="lang-toggle-btn" aria-pressed="true" lang="es">ES</button><button type="button" class="lang-toggle-btn" aria-pressed="false" lang="en">EN</button></div><button type="button" class="site-text-btn">Acceder</button></div></div></div></div></header><main id="main" class="main-content" tabindex="-1"><section class="page-head field-dark on-dark" aria-labelledby="page-title"><canvas class="particle-field page-head-particles" aria-hidden="true" width="1425" height="858"></canvas><div class="page-head-inner wrap"><h1 id="page-title" class="page-head-title t-display" data-reveal="true">Política de privacidad</h1><div class="page-head-copy" data-reveal="true" style="--i: 1;"><p class="page-head-lead">Qué datos recogemos, para qué los usamos y cómo puedes ejercer tus derechos.</p></div></div></section><section class="legal field-paper section" aria-label="Política de privacidad"><div class="wrap legal-grid"><p class="legal-updated" data-reveal="true">Última actualización: diciembre de 2024</p><div class="legal-body prose"><section class="legal-section" aria-labelledby="legal-0" data-reveal="true"><h2 id="legal-0" class="legal-h t-lead">Información que recogemos</h2><p>En CharcS recogemos la siguiente información:</p><ul class="legal-list"><li>Datos de contacto (nombre, email, teléfono)</li><li>Información de navegación mediante cookies</li><li>Datos de uso del sitio web</li></ul></section><section class="legal-section" aria-labelledby="legal-1" data-reveal="true"><h2 id="legal-1" class="legal-h t-lead">Uso de cookies</h2><p>Usamos cookies para mejorar tu experiencia de navegación. Puedes cambiar tus preferencias de cookies en cualquier momento desde el enlace «Preferencias de cookies» del pie de página.</p></section><section class="legal-section" aria-labelledby="legal-2" data-reveal="true"><h2 id="legal-2" class="legal-h t-lead">Cómo usamos tu información</h2><p>Usamos tu información para:</p><ul class="legal-list"><li>Responder a tus consultas</li><li>Mejorar nuestros servicios</li><li>Enviarte información relevante, solo con tu consentimiento</li></ul></section><section class="legal-section" aria-labelledby="legal-3" data-reveal="true"><h2 id="legal-3" class="legal-h t-lead">Protección de datos</h2><p>Aplicamos medidas de seguridad técnicas y organizativas para proteger tu información personal frente a accesos no autorizados, pérdidas o alteraciones.</p></section><section class="legal-section" aria-labelledby="legal-4" data-reveal="true"><h2 id="legal-4" class="legal-h t-lead">Tus derechos</h2><p>Tienes derecho a:</p><ul class="legal-list"><li>Acceder a tus datos personales</li><li>Rectificar los datos inexactos</li><li>Pedir que eliminemos tus datos</li><li>Oponerte a que tratemos tus datos</li></ul></section><section class="legal-section" aria-labelledby="legal-contact" data-reveal="true"><h2 id="legal-contact" class="legal-h t-lead">Contacto</h2><p>Si tienes preguntas sobre esta política de privacidad, escríbenos:</p><p>Email: <a class="link" href="mailto:privacy@charcs.net">privacy@charcs.net</a><br>Teléfono: <a class="link" href="tel:+34635934596">+34 635 93 45 96</a></p></section><a class="link-arrow legal-back" data-reveal="true" href="/"><span class="arrow" aria-hidden="true">←</span> <span>Volver al inicio</span></a></div></div></section></main><footer class="site-footer field-deep on-dark" itemscope="" itemtype="https://schema.org/WPFooter"><section class="footer-ask" aria-labelledby="footer-ask-title"><div class="wrap footer-ask-inner"><h2 id="footer-ask-title" class="footer-ask-title t-display"><span class="footer-ask-line" data-reveal="true">¿Hablamos de</span><span class="footer-ask-line footer-ask-line--end" data-reveal="true" style="--i: 1;">tu proyecto?</span></h2><div class="footer-ask-choice" data-reveal="true" style="--i: 2;"><div class="footer-ask-buttons"><a class="btn" href="https://wa.me/34635934596" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> Escríbenos por WhatsApp</a><span class="footer-ask-or">o</span><a class="btn btn--light" href="/contact">Pide tu consulta por email</a></div><p class="footer-ask-after">Te respondemos de lunes a viernes, de 9:00 a 18:00.</p></div></div></section><div class="footer-body wrap"><div class="footer-cols"><div class="footer-col"><h2 class="footer-col-title">Contacto</h2><ul class="footer-list" itemscope="" itemtype="https://schema.org/Organization"><li><a class="footer-link" href="https://wa.me/34635934596" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a class="footer-link" href="tel:+34635934596" itemprop="telephone">+34 635 93 45 96</a></li><li><a class="footer-link" href="mailto:info@charcs.net" itemprop="email">info@charcs.net</a></li><li class="footer-note">Lunes a viernes, 9:00–18:00</li><li class="footer-note" itemprop="address">Oficinas en USA · Atención global</li></ul></div><div class="footer-col"><h2 class="footer-col-title">Sitio</h2><ul class="footer-list"><li><a class="footer-link" href="/about">Nosotros</a></li><li><a class="footer-link" href="/services">Servicios</a></li><li><a class="footer-link" href="/formation">Formación</a></li><li><a class="footer-link" href="/contact">Contacto</a></li></ul></div><div class="footer-col"><h2 class="footer-col-title">Síguenos</h2><ul class="footer-list"><li><a class="footer-link" href="https://www.linkedin.com/company/charcs-llc" target="_blank" rel="noopener noreferrer">LinkedIn</a></li></ul></div></div><div class="footer-legal"><p>© 2026 CharcS LLC</p><div class="footer-legal-links"><a class="footer-link" href="/privacy">Privacidad</a><button type="button" class="footer-link footer-link-btn">Preferencias de cookies</button></div></div></div><div class="footer-name" aria-hidden="true"><svg viewBox="0 0 1000 250" preserveAspectRatio="xMidYMin meet" focusable="false"><text x="0" y="243" font-size="340" textLength="1000" lengthAdjust="spacingAndGlyphs">CharcS</text></svg></div></footer><button type="button" class="bot-toggle" aria-expanded="false" aria-controls="charcsbot-window" aria-label="Abrir el chat con CharcsBot"><i class="fas fa-robot" aria-hidden="true"></i><span class="bot-toggle-label" aria-hidden="true">CharcsBot</span></button></div></div>
+    
+    <!-- Google Analytics (reemplazar con tu ID) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      
+      // Configuración inicial con consentimiento denegado por defecto
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'wait_for_update': 2000
+      });
+      
+      // Verificar consentimiento previo
+      const consent = localStorage.getItem('userConsent');
+      if (consent === 'all') {
+        gtag('consent', 'update', {
+          'analytics_storage': 'granted',
+          'ad_storage': 'granted'
+        });
+      } else if (consent === 'custom') {
+        let prefs = {};
+        try { prefs = JSON.parse(localStorage.getItem('consentPrefs') || '{}'); } catch (e) { prefs = {}; }
+        gtag('consent', 'update', {
+          'analytics_storage': prefs.analytics ? 'granted' : 'denied',
+          'ad_storage': prefs.marketing ? 'granted' : 'denied'
+        });
+      }
+      
+      gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+  </body>
+</html>

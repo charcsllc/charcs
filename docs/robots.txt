@@ -7,16 +7,6 @@ Allow: /
 Disallow: /dashboard
 Disallow: /success
 
-# Specific bot rules
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Slurp
-Allow: /
-
 # Block aggressive SEO scrapers
 User-agent: AhrefsBot
 Disallow: /

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Si esta visita abre con la intro (una vez por sesión), la página ya pintada
+         espera oculta hasta que aparece el loader, para que no se vea un instante antes.
+         Sin JavaScript no se ejecuta y la página se ve entera. -->
+    <script>
+      (function () {
+        try {
+          var d = document.documentElement;
+          if (new URLSearchParams(location.search).get('intro') === '0') return;
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (sessionStorage.getItem('charcs-intro-seen') === '1') return;
+          d.classList.add('intro-pending');
+          setTimeout(function () { d.classList.remove('intro-pending'); }, 6000);
+        } catch (e) { /* sin almacenamiento: sin intro */ }
+      })();
+    </script>
+    <style>html.intro-pending { background: #0a0a0d; } html.intro-pending body { visibility: hidden; }</style>
+
+    <!-- Iconos: cuadrados, como los piden Google (múltiplos de 48 px) y los móviles -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="/img/icons/favicon-96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="application-name" content="CharcS">
+    <meta name="apple-mobile-web-app-title" content="CharcS">
+    <meta name="theme-color" content="#0a0f1a">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="author" content="CharcS">
+
+    <!-- seo:start -->
+    <title>Página no encontrada | CharcS</title>
+    <meta name="robots" content="noindex, follow">
+    <!-- seo:end -->
+
+    <!-- Iconos (Font Awesome). El resto de estilos se importa desde src/main.jsx -->
+
+    <!-- Tipografía: Archivo (eje de anchura 62–125 para la voz condensada) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+
+    <!-- Datos estructurados comunes a todo el sitio: la empresa y el sitio web.
+         Cada página añade los suyos (#seo-jsonld) desde el componente SEO. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://charcs.net/#organization",
+          "name": "CharcS",
+          "url": "https://charcs.net/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://charcs.net/img/icons/icon-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "image": "https://charcs.net/img/og-charcs.jpg",
+          "description": "Consultora tecnológica que automatiza procesos con RPA, chatbots con IA y software a medida desde 2020.",
+          "foundingDate": "2020",
+          "email": "info@charcs.net",
+          "telephone": "+34635934596",
+          "knowsAbout": [
+            "Automatización de procesos (RPA)",
+            "Inteligencia artificial",
+            "Machine learning",
+            "Chatbots conversacionales",
+            "Agentes de IA",
+            "Transformación digital",
+            "Arquitectura cloud",
+            "Big data y analítica",
+            "Desarrollo web y ecommerce"
+          ],
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "312 W 2nd St. Unit #A2032",
+            "addressLocality": "Casper",
+            "addressRegion": "WY",
+            "postalCode": "82601",
+            "addressCountry": "US"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+34-635-93-45-96",
+            "email": "info@charcs.net",
+            "contactType": "sales",
+            "availableLanguage": ["Spanish", "English"]
+          },
+          "sameAs": [
+            "https://www.linkedin.com/company/charcs-llc",
+            "https://www.facebook.com/charcs"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://charcs.net/#website",
+          "url": "https://charcs.net/",
+          "name": "CharcS",
+          "inLanguage": "es-ES",
+          "publisher": { "@id": "https://charcs.net/#organization" }
+        }
+      ]
+    }
+    </script>
+    <script type="module" crossorigin src="/assets/index-BUwyzVRx.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-LjgIiSM1.js">
+    <link rel="modulepreload" crossorigin href="/assets/router-GsRFZh5a.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Bsz0jGQb.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    
+    <!-- Google Analytics (reemplazar con tu ID) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      
+      // Configuración inicial con consentimiento denegado por defecto
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'wait_for_update': 2000
+      });
+      
+      // Verificar consentimiento previo
+      const consent = localStorage.getItem('userConsent');
+      if (consent === 'all') {
+        gtag('consent', 'update', {
+          'analytics_storage': 'granted',
+          'ad_storage': 'granted'
+        });
+      } else if (consent === 'custom') {
+        let prefs = {};
+        try { prefs = JSON.parse(localStorage.getItem('consentPrefs') || '{}'); } catch (e) { prefs = {}; }
+        gtag('consent', 'update', {
+          'analytics_storage': prefs.analytics ? 'granted' : 'denied',
+          'ad_storage': prefs.marketing ? 'granted' : 'denied'
+        });
+      }
+      
+      gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+  </body>
+</html>
